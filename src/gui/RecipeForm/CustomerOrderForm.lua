@@ -155,7 +155,7 @@ function Self:OnAddonLoaded(addonName)
     -- Insert experiment checkbox
     self:InsertExperimentBox(
         self.form.ReagentContainer,
-        "LEFT", self.form.AllocateBestQualityCheckbox.text, "RIGHT", 20, 0
+        "LEFT", self.form.AllocateBestQualityCheckbox.Text, "RIGHT", 20, 0
     )
 
     -- Insert track order spinner

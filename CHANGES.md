@@ -1,1 +1,2 @@
 - Update ToC version for patch 12.1.7
+- Fix missing "Experiment" checkbox on the crafting page since patch 12.1.7

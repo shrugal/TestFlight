@@ -287,7 +287,7 @@ function Self:OnAddonLoaded()
     -- Insert experiment checkbox
     self:InsertExperimentBox(
         self.form,
-        "LEFT", self.form.AllocateBestQualityCheckbox.text, "RIGHT", 20, 0
+        "LEFT", self.form.AllocateBestQualityCheckbox.Text, "RIGHT", 20, 0
     )
 
     -- Insert skill points spinner
