@@ -255,7 +255,7 @@ function Self:TblSlice(tbl, i, l)
     if not l then l = #tbl - i + 1 end
 
     local t = {}
-    for i=i,l do tinsert(t, tbl[i]) end
+    for j=i,i+l-1 do tinsert(t, tbl[j]) end
     return t
 end
 
@@ -293,7 +293,7 @@ end
 ---@return T[]
 function Self:TblMerge(tbl, ...)
     for i=1,select("#", ...) do
-        self:TblPush(tbl, unpack(select(i, ...)))
+        self:TblPush(tbl, unpack((select(i, ...))))
     end
     return tbl
 end
@@ -802,14 +802,14 @@ end
 ---@param str string
 ---@param suffix string
 function Self:StrEndsWith(str, suffix)
-    return str:sub(suffix:len()) == suffix
+    return suffix == "" or str:sub(-suffix:len()) == suffix
 end
 
 ---@param str string
 ---@param maxLength number
 function Self:StrAbbr(str, maxLength)
     if str:len() <= maxLength then return str end
-    if self:StrEndsWith(str, "...") then str = str:sub(-3) end
+    if self:StrEndsWith(str, "...") then str = str:sub(1, -4) end
     return str:sub(1, maxLength - 3) .. "..."
 end
 

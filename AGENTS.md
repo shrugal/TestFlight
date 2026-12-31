@@ -87,11 +87,13 @@ This repo is a World of Warcraft addon written in Lua with a mix of Lua and XML 
 - Tests run in [wow-ui-sim](https://github.com/Osso/wow-ui-sim), a simulator that loads Blizzard's UI code and this addon without the game. It needs Python and a running Docker.
   - `python tests/run.py` runs the tests. CI does the same on every push and release tag.
   - `python tests/run.py --screenshot crafting` renders [tests/screenshots/crafting.lua](tests/screenshots/crafting.lua) to `tests/out/crafting.png`. Look at the image after every change to the layout.
-- Tests live in `tests/*.lua`, with shared helpers in [tests/common.lua](tests/common.lua). `A_Admin` fakes game state, see the [simulator docs](https://github.com/Osso/wow-ui-sim/tree/master/docs/admin-api).
+- Tests live in `tests/*.lua`, with shared helpers in [tests/_common.lua](tests/_common.lua). `A_Admin` fakes game state, see the [simulator docs](https://github.com/Osso/wow-ui-sim/tree/master/docs/admin-api).
+  - All files run in the same client. The helpers reset the addon and the player before and after every test, so extend `Sim.Reset` when a test changes other state.
+  - Replace functions and values with `Sim.Stub`, which restores them after the test. Use `Sim.OpenRecipe` for the crafting window and `Sim.CreateOrder` for crafting orders.
 - A run fails on failed assertions and on any Lua error.
-- The simulator has gaps. When a function is missing there, check that the real client has it before adding a stand-in to [tests/common.lua](tests/common.lua).
-- The simulator has no crafting qualities or skill numbers. [tests/common.lua](tests/common.lua) adds them for one recipe with a simplified formula, and [tests/addons/RECrystallize](tests/addons/RECrystallize) supplies the prices.
-- Not covered: crafting orders, concentration, tools and buffs, the objective trackers, restocking apart from its recipe filter, other price addons and the client's addon CPU limit (raised).
+- The simulator has gaps. When a function is missing there, check that the real client has it before adding a stand-in to [tests/_common.lua](tests/_common.lua).
+- The simulator has no crafting qualities or skill numbers. [tests/_common.lua](tests/_common.lua) adds them for one recipe with a simplified formula, and [tests/addons/RECrystallize](tests/addons/RECrystallize) supplies the prices.
+- Not covered: real skill, concentration and buff numbers, placing and fulfilling orders on the server, recrafting beyond the slash command, buying in the auction house, Auctionator and other addons apart from small stand-ins, and the client's addon CPU limit (raised).
 - Testing in the real client
   - Get the simulator tests to pass first, then ask the user to `/reload` and try the change.
   - NEVER send key presses, clicks or other input to the game, not even for `/reload`. Blizzard's EULA forbids software that controls the game.

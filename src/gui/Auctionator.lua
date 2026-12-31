@@ -156,22 +156,27 @@ end
 ---@param amount number
 function Self:SubBuyAmountFromShoppingList(itemKey, amount)
     local terms = Auctionator.API.v1.GetShoppingListItems(Name, self.buyList)
-    local termPattern = Auctionator.API.v1.ConvertToSearchString(Name, {
+    -- The quantity is the last part of a search string, and empty here
+    local prefix = Auctionator.API.v1.ConvertToSearchString(Name, {
         searchString = C_Item.GetItemInfo(itemKey.itemID),
         tier = C_TradeSkillUI.GetItemReagentQualityByItemInfo(itemKey.itemID),
-        isExact = true,
-        quantity = "(%d*)"
+        isExact = true
     })
 
+    ---@param term string
+    local function GetQuantity(term)
+        return term:sub(1, #prefix) == prefix and term:sub(#prefix + 1):match("^%d*$") or nil
+    end
+
     ---@type _, string?
-    local _, term = Util:TblFind(terms, function (term) return term:match(termPattern) end)
+    local _, term = Util:TblFind(terms, function (term) return GetQuantity(term) ~= nil end)
     if not term then return end
 
-    local quantity = (tonumber(term:match(termPattern)) or 0) - amount
+    local quantity = (tonumber(GetQuantity(term)) or 0) - amount
     if quantity <= 0 then
         Auctionator.API.v1.DeleteShoppingListItem(Name, self.buyList, term)
     else
-        Auctionator.API.v1.AlterShoppingListItem(Name, self.buyList, term, termPattern:gsub("%(%%d%*%)", quantity))
+        Auctionator.API.v1.AlterShoppingListItem(Name, self.buyList, term, prefix .. quantity)
     end
 
     return quantity <= 0

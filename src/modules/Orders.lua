@@ -140,7 +140,7 @@ function Self:GetTrackedResultAmounts()
         local amount = self:GetTrackedAmount(order)
         if amount <= 0 then break end
 
-        local output = C_TradeSkillUI.GetRecipeOutputItemData(order.spellID, nil, nil, order.minQuality)
+        local output = C_TradeSkillUI.GetRecipeOutputItemData(order.spellID, nil, nil, Recipes:GetQualityID(order.spellID, order.minQuality))
         if not output or not output.itemID then break end
 
         items[output.itemID] = (items[output.itemID] or 0) + amount
@@ -163,7 +163,7 @@ function Self:GetTrackedConcentrationCost(professionInfo)
         local op = self:GetTrackedAllocation(order)
         if not op or not op.applyConcentration then break end
 
-        if professionInfo and professionInfo.professionID ~= op.professionInfo.professionID then break end
+        if professionInfo and professionInfo.professionID ~= op:GetProfessionInfo().professionID then break end
 
         cost = cost + amount * op:GetConcentrationCost()
     until true end

@@ -84,7 +84,7 @@ def main() -> int:
             if not scene.is_file():
                 print(f"Not found: {scene}")
                 return 2
-            script = (TESTS / "common.lua").read_text("utf-8") + "\n" + scene.read_text("utf-8")
+            script = (TESTS / "_common.lua").read_text("utf-8") + "\n" + scene.read_text("utf-8")
             (work / "scene.lua").write_text(script, "utf-8")
             args = ["--exec-lua", f"@{(inside / 'scene.lua').as_posix()}", "screenshot", "--png",
                     "-o", (inside / "screenshot.png").as_posix(), "--width", "1600", "--height", "1000"]

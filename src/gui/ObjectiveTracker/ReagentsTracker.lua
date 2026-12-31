@@ -168,7 +168,7 @@ function Self:LineOnClick(btn, mouseButton)
 
     if line.itemID and mouseButton ~= "RightButton" then
         for _,recipeID in pairs(C_TradeSkillUI.GetRecipesTracked(false)) do
-            local output = C_TradeSkillUI.GetRecipeOutputItemData(recipeID, nil, nil, Recipes:GetTrackedQuality(recipeID))
+            local output = C_TradeSkillUI.GetRecipeOutputItemData(recipeID, nil, nil, Recipes:GetQualityID(recipeID, Recipes:GetTrackedQuality(recipeID, false)))
 
             if output and output.itemID == line.itemID then
                 if not ProfessionsFrame then ProfessionsFrame_LoadUI() end

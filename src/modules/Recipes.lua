@@ -151,10 +151,9 @@ function Self:GetTrackedResultAmounts()
         for quality,amount in pairs(qualities) do repeat
             if amount <= 0 then break end
 
-            local output = C_TradeSkillUI.GetRecipeOutputItemData(recipe.recipeID, nil, nil, quality ~= 0 and quality or nil)
+            local output = C_TradeSkillUI.GetRecipeOutputItemData(recipe.recipeID, nil, nil, self:GetQualityID(recipe.recipeID, quality))
             if not output or not output.itemID then break end
 
-            ---@todo Quality
             items[output.itemID] = (items[output.itemID] or 0) + amount * recipe.quantityMin
         until true end
     end
@@ -176,7 +175,7 @@ function Self:GetTrackedConcentrationCost(professionInfo)
             local op = self:GetTrackedAllocation(recipe, quality)
             if not op or not op.applyConcentration then break end
 
-            if professionInfo and professionInfo.professionID ~= op.professionInfo.professionID then break end
+            if professionInfo and professionInfo.professionID ~= op:GetProfessionInfo().professionID then break end
 
             cost = cost + amount * op:GetConcentrationCost()
         until true end
@@ -285,14 +284,14 @@ function Self:SetTrackedPerQuality(recipeOrOrder, value, isRecraft)
 
     if value then
         amount = amounts[recipeID] or 1 --[[@as number?]]
-        allocation = allocations[recipeID] or 1 --[[@as Operation?]]
+        allocation = allocations[recipeID] --[[@as Operation?]]
 
         amounts[recipeID], allocations[recipeID] = {}, {}
     else
         amount = amounts[recipeID] and amounts[recipeID][quality or 0] or 0
-        allocation = allocations[recipeID] and allocations[recipeID][quality or 0] or 0
+        allocation = allocations[recipeID] and allocations[recipeID][quality or 0]
 
-        amounts[recipeID], allocation[recipeID] = nil, nil
+        amounts[recipeID], allocations[recipeID] = nil, nil
     end
 
     if quality or not value then
@@ -429,7 +428,10 @@ function Self:GetOperationInfo(recipe, reagents, orderOrRecraftGUID, applyConcen
     end
 
     local res
-    if type(orderOrRecraftGUID) == "table" then
+    if type(orderOrRecraftGUID) == "table" and not orderOrRecraftGUID.orderID then
+        -- The order has not been placed yet
+        res = C_TradeSkillUI.GetCraftingOperationInfo(recipe.recipeID, reagents, nil, applyConcentration)
+    elseif type(orderOrRecraftGUID) == "table" then
         res = C_TradeSkillUI.GetCraftingOperationInfoForOrder(recipe.recipeID, reagents, orderOrRecraftGUID.orderID, applyConcentration)
     else ---@cast orderOrRecraftGUID string?
         res = C_TradeSkillUI.GetCraftingOperationInfo(recipe.recipeID, reagents, orderOrRecraftGUID, applyConcentration)
@@ -450,6 +452,14 @@ function Self:GetQualityIcon(recipeOrOrder, isRecraftOrQuality, width, height, o
     local recipeID, _, quality = self:GetRecipeInfo(recipeOrOrder, isRecraftOrQuality)
     local qualityInfo = C_TradeSkillUI.GetRecipeItemQualityInfo(recipeID, quality)
     if qualityInfo then return CreateAtlasMarkup(qualityInfo.iconChat, width or 20, height or 20, offsetX, offsetY) end
+end
+
+-- Get the ID for a quality from 1 to 5
+---@param recipeID number
+---@param quality? number
+function Self:GetQualityID(recipeID, quality)
+    local recipeInfo = C_TradeSkillUI.GetRecipeInfo(recipeID)
+    return recipeInfo and recipeInfo.qualityIDs and recipeInfo.qualityIDs[quality]
 end
 
 ---@param recipe CraftingRecipeSchematic

@@ -24,7 +24,7 @@ local Self = Static.Mixin
 local function GetKey(_, ...)
     local s = ""
     for i=1,select("#", ...) do
-        s = s .. (i > 1 and "|" or "") .. tostring(s)
+        s = s .. (i > 1 and "|" or "") .. tostring((select(i, ...)))
     end
     return s
 end

@@ -564,7 +564,7 @@ Self.Cache = {
                 order and order.orderID or 0,
                 recipe.isRecraft and recraftGUID or 0,
                 profInfo and profInfo.skillLevel + profInfo.skillModifier or 0,
-                reagent and reagent.itemID or 0
+                reagent and Self:GetItemID(reagent) or 0
             )
 
             return key

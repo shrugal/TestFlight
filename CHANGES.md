@@ -1,3 +1,11 @@
 - Update the look of the checkboxes and number inputs on the crafting page and in crafting orders to match the new checkboxes in patch 12.1.7
 - Fix error and missing recipes in the "Scan" and "Restock" filters for recipes without quality reagents
 - Fix missing quality icon next to the checkbox for tracking qualities separately, for recipes with fewer than five qualities
+- Fix error when clicking a reagent under "Crafting" in the reagents tracker
+- Fix error when tracking qualities separately for a recipe without chosen reagents
+- Fix errors when showing the concentration cost of tracked crafts, and the crafting info of orders that are not placed yet
+- Fix tracked crafts being counted as reagents of the wrong quality
+- Fix tools and buffs of different professions getting mixed up
+- Fix skill range not including chosen reagents that add extra skill
+- Fix amounts in the Auctionator shopping list not going down for items with special characters in their name
+- Internal: Add automated tests for most of the addon
