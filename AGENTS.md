@@ -26,6 +26,9 @@ This repo is a World of Warcraft addon written in Lua with a mix of Lua and XML 
     - Objective tracker integrations under [src/gui/ObjectiveTracker](src/gui/ObjectiveTracker).
     - Recipe form and container UI under [src/gui/RecipeForm](src/gui/RecipeForm) and [src/gui/RecipeFormContainer](src/gui/RecipeFormContainer), including XML frame definitions and mixins.
 
+- tests/
+  - Simulator tests, screenshot scenes and the script that runs them. The folder never ships.
+
 ## Dependencies and toolkits
 
 - World of Warcraft API
@@ -79,6 +82,21 @@ This repo is a World of Warcraft addon written in Lua with a mix of Lua and XML 
 - UI helpers
   - GUI module provides `InsertElement`, `InsertButton`, `InsertFontString`, etc. Prefer these for UI consistency.
 
+## Testing
+
+- Tests run in [wow-ui-sim](https://github.com/Osso/wow-ui-sim), a simulator that loads Blizzard's UI code and this addon without the game. It needs Python and a running Docker.
+  - `python tests/run.py` runs the tests. CI does the same on every push and release tag.
+  - `python tests/run.py --screenshot crafting` renders [tests/screenshots/crafting.lua](tests/screenshots/crafting.lua) to `tests/out/crafting.png`. Look at the image after every change to the layout.
+- Tests live in `tests/*.lua`, with shared helpers in [tests/common.lua](tests/common.lua). `A_Admin` fakes game state, see the [simulator docs](https://github.com/Osso/wow-ui-sim/tree/master/docs/admin-api).
+- A run fails on failed assertions and on any Lua error.
+- The simulator has gaps. When a function is missing there, check that the real client has it before adding a stand-in to [tests/common.lua](tests/common.lua).
+- The simulator has no crafting qualities or skill numbers. [tests/common.lua](tests/common.lua) adds them for one recipe with a simplified formula, and [tests/addons/RECrystallize](tests/addons/RECrystallize) supplies the prices.
+- Not covered: crafting orders, concentration, tools and buffs, the objective trackers, restocking, other price addons and the client's addon CPU limit (raised).
+- Testing in the real client
+  - Get the simulator tests to pass first, then ask the user to `/reload` and try the change.
+  - NEVER send key presses, clicks or other input to the game, not even for `/reload`. Blizzard's EULA forbids software that controls the game.
+  - Reading screenshots, `Logs` and SavedVariables files is fine. SavedVariables are only written on `/reload` and logout.
+
 ## Releases
 
 - Changelog files
@@ -111,6 +129,7 @@ This repo is a World of Warcraft addon written in Lua with a mix of Lua and XML 
 ## Practical guidance for agents
 
 - Respect TOC load order when adding files or new modules; update [TestFlight.toc](TestFlight.toc) accordingly.
+- Run `python tests/run.py` before committing changes to the addon's code.
 - When adding Settings UI, use [src/Options.lua](src/Options.lua) helpers to keep consistent callbacks and proxy settings.
 - When integrating with optional addons, gate behavior on availability checks and follow existing patterns in `Prices.SOURCES`.
 - For new UI frames, prefer XML templates under `src/gui/**/frames` and add a Lua mixin in the matching `mixins` folder.

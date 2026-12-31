@@ -9,6 +9,7 @@ ignore:
   - release.sh
   - _config.yml
   - Test.lua
+  - tests
   - TODO.md
   - AGENTS.md
   - CLAUDE.md

@@ -1,0 +1,5 @@
+## Interface: 120105
+## Title: RECrystallize (test prices)
+## Notes: Stand-in for the real addon, so that TestFlight finds a price source.
+
+RECrystallize.lua
