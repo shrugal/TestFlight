@@ -20,7 +20,7 @@ function Self:Init()
     hooksecurefunc(self.form, "UpdateRequiredTools", function ()
         if not self.restockMinProfitSpinner:IsShown() then return end
         local fontString = self.form.RequiredTools
-        GUI:SetTextToFit(fontString, fontString:GetText(), 300, true)
+        GUI:SetTextToFit(fontString, fontString:GetText(), self:HasNewCheckboxes() and 225 or 300, true)
     end)
 end
 
@@ -88,14 +88,14 @@ end
 -- Insert/Update restock elements
 
 function Self:InsertRestockElements(...)
-    local input = GUI:InsertCheckbox(self.form, Util:FnBind(self.RestockCheckboxOnEnter, self), Util:FnBind(self.RestockCheckboxOnChange, self), ...)
+    local input = self:InsertCheckbox(self.form, Util:FnBind(self.RestockCheckboxOnEnter, self), Util:FnBind(self.RestockCheckboxOnChange, self), ...)
 
     input:SetSize(26, 26)
-    input.text:SetText(LIGHTGRAY_FONT_COLOR:WrapTextInColorCode("Restock"))
+    input.Text:SetText(LIGHTGRAY_FONT_COLOR:WrapTextInColorCode("Restock"))
 
     self.restockCheckbox =  input
 
-    local input = GUI:InsertNumericSpinner(
+    local input = self:InsertNumericSpinner(
         self.form, Util:FnBind(self.RestockAmountSpinnerOnEnter, self), Util:FnBind(self.RestockAmountSpinnerOnChange, self),
         "RIGHT", self.restockCheckbox, "LEFT", -30, 1
     )
@@ -108,7 +108,7 @@ function Self:InsertRestockElements(...)
     self.restockAmountSpinner = input
 
     if Prices:IsSourceInstalled() then
-        local input = GUI:InsertNumericSpinner(
+        local input = self:InsertNumericSpinner(
             self.form, Util:FnBind(self.RestockMinProfitSpinnerOnEnter, self), Util:FnBind(self.RestockMinProfitSpinnerOnChange, self),
             "RIGHT", self.restockAmountSpinner.DecrementButton, "LEFT", -30, 0
         )
@@ -161,7 +161,7 @@ function Self:UpdateRestockElements()
 
     self.restockCheckbox:SetShown(shown)
     self.restockCheckbox:SetChecked(checked)
-    self.restockCheckbox.text:SetText(text)
+    self.restockCheckbox.Text:SetText(text)
     self.restockAmountSpinner:SetShown(checked)
     self.restockAmountSpinner:SetValue(amount)
 
@@ -195,9 +195,9 @@ end
 -- Insert/Update track quality checkbox
 
 function Self:InsertTrackQualityCheckbox()
-    local input = GUI:InsertCheckbox(
+    local input = self:InsertCheckbox(
         self.form, Util:FnBind(self.TrackQualityCheckboxOnEnter, self), Util:FnBind(self.TrackQualityCheckboxOnChange, self),
-        "RIGHT", self.amountSpinner, "LEFT", -50, -1
+        "RIGHT", self.amountSpinner, "LEFT", self:HasNewCheckboxes() and -64 or -50, -1
     )
 
     input:SetSize(26, 26)
@@ -219,7 +219,7 @@ function Self:UpdateTrackQualityCheckbox()
 
     self.trackQualiyCheckbox:SetShown(shown)
     self.trackQualiyCheckbox:SetChecked(checked)
-    self.trackQualiyCheckbox.text:SetText(text)
+    self.trackQualiyCheckbox.Text:SetText(text)
 end
 
 -- Amount spinner

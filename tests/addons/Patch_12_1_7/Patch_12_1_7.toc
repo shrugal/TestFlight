@@ -2,4 +2,5 @@
 ## Title: Patch 12.1.7 (test changes)
 ## Notes: Gives the crafting window of game version 12.1.5 the changes of 12.1.7 that matter to TestFlight.
 
+Patch_12_1_7.xml
 Patch_12_1_7.lua

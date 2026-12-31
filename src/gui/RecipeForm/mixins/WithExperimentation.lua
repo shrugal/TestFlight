@@ -19,9 +19,9 @@ end
 
 ---@param parent Frame
 function Self:InsertExperimentBox(parent, ...)
-    local input = GUI:InsertCheckbox(parent, Util:FnBind(self.ExperimentBoxOnEnter, self), Util:FnBind(self.ExperimentBoxOnClick, self), ...)
+    local input = self:InsertCheckbox(parent, Util:FnBind(self.ExperimentBoxOnEnter, self), Util:FnBind(self.ExperimentBoxOnClick, self), ...)
 
-    input.text:SetText(LIGHTGRAY_FONT_COLOR:WrapTextInColorCode("Experiment"))
+    input.Text:SetText(LIGHTGRAY_FONT_COLOR:WrapTextInColorCode("Experiment"))
     input:SetChecked(Addon.enabled)
 
     self.experimentBox = input

@@ -1,5 +1,5 @@
 -- The simulator loads the UI code of 12.1.5. This applies changes of 12.1.7 before TestFlight adds its controls.
--- It only takes things away, so what works here also works in 12.1.5. Remove it once the simulator has moved to 12.1.7.
+-- Remove it once the simulator has moved to 12.1.7.
 
 C_AddOns.LoadAddOn("Blizzard_Professions")
 

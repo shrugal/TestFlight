@@ -97,3 +97,38 @@ test("extra skill raises the quality", function()
     Sim.Tick(5)
     assertEquals(0, TestFlight.extraSkill)
 end)
+
+test("its checkboxes match the ones next to them", function()
+    local crafting, orders = TestFlight.GUI.RecipeForm.CraftingForm, TestFlight.GUI.RecipeForm.OrdersForm
+    local inputs = {
+        [crafting] = { crafting.experimentBox, crafting.restockCheckbox, crafting.trackQualiyCheckbox },
+        [orders] = { orders.experimentBox, orders.trackOrderBox },
+    }
+
+    for form, boxes in pairs(inputs) do
+        for _, box in ipairs(boxes) do
+            assertEquals("checkbox-minimal", box:GetNormalTexture():GetAtlas())
+            assertEquals(form.form.TrackRecipeCheckbox:GetWidth(), box:GetWidth())
+        end
+    end
+end)
+
+test("its number inputs are as high as the checkboxes next to them", function()
+    RECrystallize_Prices[222433] = 5000000
+    local form = Sim.OpenRecipe()
+    TestFlight.Restock:SetTracked(Sim.RECIPE, 2, 1)
+    TestFlight.Recipes:SetTracked(form:GetRecipe(), true)
+    Sim.Tick(20)
+
+    for _, input in ipairs({ form.amountSpinner, form.restockAmountSpinner, form.restockMinProfitSpinner }) do
+        assertTrue(input:IsVisible())
+        assertAlmostEquals(form.restockCheckbox:GetHeight(), input:GetHeight() * input:GetScale(), 2)
+        -- The arrow fills about 80% of its button
+        for _, button in ipairs({ input.DecrementButton, input.IncrementButton }) do
+            assertAlmostEquals(form.restockCheckbox:GetHeight(), button:GetHeight() * input:GetScale() * 0.8, 2)
+        end
+    end
+
+    TestFlight.Recipes:SetTracked(form:GetRecipe(), false)
+    TestFlight.Restock:SetTracked(Sim.RECIPE, 2, nil)
+end)

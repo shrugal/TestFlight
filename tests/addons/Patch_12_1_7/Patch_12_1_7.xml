@@ -1,0 +1,15 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ https://raw.githubusercontent.com/Meorawr/wow-ui-schema/main/UI.xsd">
+    <!-- Copied from Blizzard_SharedXML/Shared/Button/CheckButtonTemplates.xml in 12.1.7 -->
+    <CheckButton name="CheckboxWithLabelTemplate" inherits="MinimalCheckboxArtTemplate" virtual="true">
+        <Size x="30" y="29"/>
+        <Layers>
+            <Layer level="ARTWORK">
+                <FontString inherits="GameFontNormalSmall" parentKey="Text">
+                    <Anchors>
+                        <Anchor point="LEFT" relativePoint="RIGHT" x="3" y="0"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+    </CheckButton>
+</Ui>

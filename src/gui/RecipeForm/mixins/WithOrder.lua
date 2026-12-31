@@ -22,10 +22,10 @@ end
 
 ---@return CheckButton
 function Self:InsertTrackOrderBox(...)
-    local input = GUI:InsertCheckbox(self.form, nil, Util:FnBind(self.TrackOrderBoxOnClick, self), ...)
+    local input = self:InsertCheckbox(self.form, nil, Util:FnBind(self.TrackOrderBoxOnClick, self), ...)
 
     input:SetSize(26, 26)
-    input.text:SetText(LIGHTGRAY_FONT_COLOR:WrapTextInColorCode("Track Order"))
+    input.Text:SetText(LIGHTGRAY_FONT_COLOR:WrapTextInColorCode("Track Order"))
     input:Hide()
 
     self.trackOrderBox = input

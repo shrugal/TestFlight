@@ -27,7 +27,7 @@ end
 
 ---@return NumericInputSpinner
 function Self:InsertAmountSpinner(...)
-    local input = GUI:InsertNumericSpinner(self.form, Util:FnBind(self.AmountSpinnerOnEnter, self), Util:FnBind(self.AmountSpinnerOnChange, self), ...)
+    local input = self:InsertNumericSpinner(self.form, Util:FnBind(self.AmountSpinnerOnEnter, self), Util:FnBind(self.AmountSpinnerOnChange, self), ...)
 
     input:SetMinMaxValues(0, 999)
     input:SetWidth(27)

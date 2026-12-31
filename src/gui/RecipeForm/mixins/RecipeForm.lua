@@ -51,6 +51,50 @@ function Self:UpdateTracking()
 end
 
 ---------------------------------------
+--             Elements
+---------------------------------------
+
+-- Blizzard's checkboxes have a new and bigger look in some forms since patch 12.1.7
+function Self:HasNewCheckboxes()
+    -- Only checkboxes in the old style have the "text" alias
+    return not self.form.AllocateBestQualityCheckbox.text
+end
+
+-- Insert a checkbox that looks like the ones Blizzard uses in this form
+---@param parent Frame
+---@param onEnter? function
+---@param onClick? function
+function Self:InsertCheckbox(parent, onEnter, onClick, ...)
+    if not self:HasNewCheckboxes() then
+        return GUI:InsertCheckbox(parent, onEnter, onClick, ...)
+    end
+
+    local input = GUI:InsertElement("CheckButton", parent, "CheckboxWithLabelTemplate", onEnter, ...) --[[@as CheckButton]]
+
+    input:SetSize(26, 26)
+    input:SetScript("OnClick", onClick)
+
+    return input
+end
+
+-- Insert a number input that is as high as the checkboxes in this form
+---@param parent Frame
+---@param onEnter? function
+---@param onValueChanged? function
+function Self:InsertNumericSpinner(parent, onEnter, onValueChanged, ...)
+    local input = GUI:InsertNumericSpinner(parent, onEnter, onValueChanged, ...)
+
+    if self:HasNewCheckboxes() then
+        input:SetScale(1.2)
+        -- The arrow textures have empty space around them
+        input.DecrementButton:SetSize(24, 26)
+        input.IncrementButton:SetSize(24, 26)
+    end
+
+    return input
+end
+
+---------------------------------------
 --               Util
 ---------------------------------------
 
