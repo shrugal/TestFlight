@@ -27,7 +27,9 @@ Sim.RECIPE = 450224
 Sim.DIFFICULTY = 400
 Sim.BASE_SKILL = 180
 
-local OTHER_RECIPE = 1229598
+-- A recipe with qualities, but without reagents that change the skill
+Sim.FIXED_SKILL_RECIPE = 1229598
+
 local QUALITY_IDS = { 4, 5, 6, 7, 8 }
 local QUALITY_RECORD = [[{
     "quality": #, "icon": "Professions-Icon-Quality-Tier#", "iconSmall": "Professions-Icon-Quality-Tier#-Small",
@@ -46,7 +48,9 @@ local REAGENTS = {
 }
 
 for quality in ipairs(QUALITY_IDS) do
-    A_Admin.SetCraftingQualityRecord("recipe", Sim.RECIPE, quality, (QUALITY_RECORD:gsub("#", tostring(quality))))
+    for _, recipeID in ipairs({ Sim.RECIPE, Sim.FIXED_SKILL_RECIPE }) do
+        A_Admin.SetCraftingQualityRecord("recipe", recipeID, quality, (QUALITY_RECORD:gsub("#", tostring(quality))))
+    end
 end
 
 local ranks, maxWeight = {}, 0
@@ -62,7 +66,7 @@ end
 local GetRecipeInfo = C_TradeSkillUI.GetRecipeInfo
 function C_TradeSkillUI.GetRecipeInfo(recipeID, ...)
     local info = GetRecipeInfo(recipeID, ...)
-    if info and recipeID == Sim.RECIPE then
+    if info and (recipeID == Sim.RECIPE or recipeID == Sim.FIXED_SKILL_RECIPE) then
         info.supportsQualities, info.supportsCraftingStats = true, true
         info.maxQuality, info.qualityIDs = 5, QUALITY_IDS
         info.learned = true
@@ -84,12 +88,15 @@ function C_TradeSkillUI.GetRecipeSchematic(recipeID, ...)
             slot.reagents = {}
             for j, itemID in ipairs(REAGENTS[i].items) do slot.reagents[j] = { itemID = itemID } end
         end
+    elseif recipe and recipeID == Sim.FIXED_SKILL_RECIPE then
+        recipe.hasCraftingOperationInfo = true
+        recipe.recipeType = Enum.TradeskillRecipeType.Item
     end
     return recipe
 end
 
 function C_TradeSkillUI.GetCraftingOperationInfo(recipeID, reagents)
-    if recipeID ~= Sim.RECIPE then return end
+    if recipeID ~= Sim.RECIPE and recipeID ~= Sim.FIXED_SKILL_RECIPE then return end
 
     local weight = 0
     for _, info in ipairs(reagents) do
@@ -128,7 +135,7 @@ function Sim.OpenRecipe()
         Sim.Tick(20)
     end
     TestFlight:Disable()
-    C_TradeSkillUI.OpenRecipe(OTHER_RECIPE)
+    C_TradeSkillUI.OpenRecipe(Sim.FIXED_SKILL_RECIPE)
     Sim.Tick(5)
     C_TradeSkillUI.OpenRecipe(Sim.RECIPE)
     Sim.Tick(20)

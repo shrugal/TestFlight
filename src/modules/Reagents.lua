@@ -191,7 +191,8 @@ function Self:GetWeightPerSkill(recipe)
     local qualitySlots = self:GetQualitySlots(recipe)
     local maxWeight = self:GetMaxWeight(qualitySlots)
     local _, skillRange = self:GetSkillBounds(recipe, qualitySlots)
-    local weightPerSkill = maxWeight / skillRange
+    -- Some recipes have qualities, but no reagents that change the skill
+    local weightPerSkill = skillRange and skillRange > 0 and maxWeight / skillRange or 0
 
     cache:Set(key, weightPerSkill)
 

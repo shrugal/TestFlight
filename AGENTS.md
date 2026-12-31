@@ -91,7 +91,7 @@ This repo is a World of Warcraft addon written in Lua with a mix of Lua and XML 
 - A run fails on failed assertions and on any Lua error.
 - The simulator has gaps. When a function is missing there, check that the real client has it before adding a stand-in to [tests/common.lua](tests/common.lua).
 - The simulator has no crafting qualities or skill numbers. [tests/common.lua](tests/common.lua) adds them for one recipe with a simplified formula, and [tests/addons/RECrystallize](tests/addons/RECrystallize) supplies the prices.
-- Not covered: crafting orders, concentration, tools and buffs, the objective trackers, restocking, other price addons and the client's addon CPU limit (raised).
+- Not covered: crafting orders, concentration, tools and buffs, the objective trackers, restocking apart from its recipe filter, other price addons and the client's addon CPU limit (raised).
 - Testing in the real client
   - Get the simulator tests to pass first, then ask the user to `/reload` and try the change.
   - NEVER send key presses, clicks or other input to the game, not even for `/reload`. Blizzard's EULA forbids software that controls the game.

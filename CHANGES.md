@@ -1,0 +1,1 @@
+- Fix error and missing recipes in the "Scan" and "Restock" filters for recipes without quality reagents

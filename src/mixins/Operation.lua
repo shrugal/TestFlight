@@ -494,7 +494,8 @@ function Self:CanChangeQuality()
     local qualityReagents = self:GetQualityReagentSlots()
     local difficulty = self:GetDifficulty()
     local skillBase, skillRange = self:GetSkillBounds(true)
-    local skillCheapest = Reagents:GetCheapestWeight(qualityReagents) / self:GetWeightPerSkill()
+    local weightPerSkill = self:GetWeightPerSkill()
+    local skillCheapest = weightPerSkill > 0 and Reagents:GetCheapestWeight(qualityReagents) / weightPerSkill or 0
 
     local canDecrease = (breakpoints[quality] or 0) * difficulty > skillBase + skillCheapest
     local canIncrease = (breakpoints[quality+1] or math.huge) * difficulty <= skillBase + skillRange
