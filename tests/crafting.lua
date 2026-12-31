@@ -132,3 +132,28 @@ test("its number inputs are as high as the checkboxes next to them", function()
     TestFlight.Recipes:SetTracked(form:GetRecipe(), false)
     TestFlight.Restock:SetTracked(Sim.RECIPE, 2, nil)
 end)
+
+test("the checkbox for separate qualities shows the icon of the highest quality", function()
+    local form = Sim.OpenRecipe()
+    TestFlight.Recipes:SetTracked(form:GetRecipe(), true)
+
+    local GetRecipeInfo, GetQualityInfo = C_TradeSkillUI.GetRecipeInfo, C_TradeSkillUI.GetRecipeItemQualityInfo
+    local GetFormRecipeInfo = form.form.GetRecipeInfo
+    local texts = {}
+    for _, maxQuality in ipairs({ 2, 3, 5 }) do
+        form.form.GetRecipeInfo = function() return Mixin(GetRecipeInfo(Sim.RECIPE), { maxQuality = maxQuality }) end
+        C_TradeSkillUI.GetRecipeItemQualityInfo = function(_, quality)
+            if quality <= maxQuality then return { iconChat = "Professions-ChatIcon-Quality-Tier" .. quality } end
+        end
+        form:UpdateTrackQualityCheckbox()
+        texts[maxQuality] = form.trackQualiyCheckbox.Text:GetText()
+    end
+
+    form.form.GetRecipeInfo = GetFormRecipeInfo
+    C_TradeSkillUI.GetRecipeItemQualityInfo = GetQualityInfo
+    TestFlight.Recipes:SetTracked(form:GetRecipe(), false)
+
+    for _, maxQuality in ipairs({ 2, 3, 5 }) do
+        assertTrue((texts[maxQuality] or ""):find("Tier" .. maxQuality, 1, true) ~= nil, "No icon for " .. maxQuality .. " qualities")
+    end
+end)

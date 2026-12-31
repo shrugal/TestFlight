@@ -1,2 +1,3 @@
 - Update the look of the checkboxes and number inputs on the crafting page and in crafting orders to match the new checkboxes in patch 12.1.7
 - Fix error and missing recipes in the "Scan" and "Restock" filters for recipes without quality reagents
+- Fix missing quality icon next to the checkbox for tracking qualities separately, for recipes with fewer than five qualities

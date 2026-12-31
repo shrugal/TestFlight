@@ -214,7 +214,7 @@ function Self:UpdateTrackQualityCheckbox()
     if recipeInfo then
         shown = Recipes:IsTracked(recipeInfo) and recipeInfo.supportsQualities
         checked = Recipes:IsTrackedPerQuality(recipeInfo.recipeID, recipeInfo.isRecraft)
-        text = Recipes:GetQualityIcon(recipeInfo, 5)
+        text = recipeInfo.supportsQualities and Recipes:GetQualityIcon(recipeInfo, recipeInfo.maxQuality) or ""
     end
 
     self.trackQualiyCheckbox:SetShown(shown)
