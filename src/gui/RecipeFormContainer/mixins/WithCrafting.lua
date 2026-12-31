@@ -47,6 +47,9 @@ end
 function Self:InitCreateButton()
     local btn = self.frame.CreateButton
 
+    -- Show our tooltips while the button is disabled
+    btn:SetMotionScriptsWhileDisabled(true)
+
     Util:TblHookScript(btn, "OnClick", self.CreateButtonOnClick, self)
 
     self.secureCreateBtn = Buffs:CreateAuraSecureButton(btn)
